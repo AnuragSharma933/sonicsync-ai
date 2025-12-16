@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Ducking Online | Free AI Audio Mixer & Voice Sync</title>
+    <meta name="description" content="The best free tool to automatically mix voice over music. Use AI to auto-duck background music, remove silence, and master audio for YouTube and Podcasts online.">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="min-h-screen flex flex-col text-white">
+    <div class="scanlines"></div>
+    <div class="fixed inset-0 z-[-1] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900 via-[#030014] to-[#030014]"></div>
+
+    <!-- NAVBAR -->
+    <nav id="mainNav" class="w-full p-6 nav-glass sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center gap-3 group">
+                <i class="fa-solid fa-bolt text-[#00f3ff] text-2xl group-hover:animate-pulse"></i>
+                <span class="text-2xl font-bold font-['Orbitron'] tracking-wider text-white">Sonic<span class="text-[#bc13fe]">Sync</span></span>
+            </a>
+            <div class="hidden md:flex gap-8 font-['Orbitron'] text-sm tracking-widest text-gray-300">
+                <a href="/features" class="hover:text-[#00f3ff] transition-colors">FEATURES</a>
+                <a href="/pricing" class="hover:text-[#bc13fe] transition-colors">PRICING</a>
+                <a href="/how-it-works" class="hover:text-[#00f3ff] transition-colors">HOW IT WORKS</a>
+            </div>
+            <button class="md:hidden text-2xl text-white focus:outline-none" onclick="toggleMobileMenu()">
+                <i id="menuIcon" class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden fixed inset-0 top-[88px] z-40 bg-[#030014] border-t border-white/10 p-6 flex flex-col gap-8 font-['Orbitron'] tracking-widest animate-fade-in text-white">
+            <a href="/features" class="text-xl border-b border-white/10 pb-4 hover:text-[#00f3ff]"><i class="fa-solid fa-star mr-3"></i>FEATURES</a>
+            <a href="/pricing" class="text-xl border-b border-white/10 pb-4 hover:text-[#bc13fe]"><i class="fa-solid fa-tag mr-3"></i>PRICING</a>
+            <a href="/how-it-works" class="text-xl border-b border-white/10 pb-4 hover:text-[#00f3ff]"><i class="fa-solid fa-code-branch mr-3"></i>HOW IT WORKS</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4 py-12 relative z-10">
+        <div class="text-center mb-12 space-y-4 max-w-3xl">
+            <div class="inline-block px-4 py-1 rounded-full border border-[#00f3ff] bg-[#00f3ff]/10 text-[#00f3ff] text-xs font-bold tracking-[0.2em] mb-4">SYSTEM ONLINE V2.0</div>
+            <h1 class="text-4xl md:text-6xl font-black font-['Orbitron'] leading-tight glitch text-white" data-text="AI AUDIO MIXER">
+                AI AUDIO MIXER <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00f3ff] to-[#bc13fe]">AUTO-DUCK & SYNC</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto font-['Plus_Jakarta_Sans']">
+                Automatically mix voice over music. Zero Latency. Studio Quality.
+            </p>
+        </div>
+
+        <!-- UPLOAD CARD -->
+        <div class="w-full max-w-4xl glass-panel rounded-2xl p-1 shadow-[0_0_50px_rgba(124,58,237,0.2)]">
+            <div class="bg-[#050508] rounded-xl p-6 md:p-10 border border-white/5 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00f3ff] to-[#bc13fe]"></div>
+
+                <form id="mixForm" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- INPUTS -->
+                    <div class="space-y-3 group">
+                        <label class="font-['Orbitron'] text-sm text-[#00f3ff] flex items-center gap-2"><i class="fa-solid fa-microphone-lines"></i> VOICE INPUT</label>
+                        <div class="relative h-40 border-2 border-dashed border-gray-700 rounded-xl hover:border-[#00f3ff] transition-all bg-white/5 group-hover:bg-[#00f3ff]/5 flex flex-col items-center justify-center cursor-pointer">
+                            <input type="file" id="voiceFile" accept="audio/*" class="absolute inset-0 opacity-0 cursor-pointer z-20" onchange="updateFileUI(this, 'voice-ui')">
+                            <div id="voice-ui" class="text-center pointer-events-none">
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl mb-2 text-gray-400 group-hover:text-[#00f3ff] transition-colors"></i>
+                                <p class="text-sm font-bold text-gray-300 filename group-hover:text-white transition-colors">TAP TO UPLOAD</p>
+                                <p class="text-xs text-gray-500 mt-1">WAV, MP3, M4A</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-3 group">
+                        <label class="font-['Orbitron'] text-sm text-[#bc13fe] flex items-center gap-2"><i class="fa-solid fa-music"></i> BEAT INPUT</label>
+                        <div class="relative h-40 border-2 border-dashed border-gray-700 rounded-xl hover:border-[#bc13fe] transition-all bg-white/5 group-hover:bg-[#bc13fe]/5 flex flex-col items-center justify-center cursor-pointer">
+                            <input type="file" id="beatFile" accept="audio/*" class="absolute inset-0 opacity-0 cursor-pointer z-20" onchange="updateFileUI(this, 'beat-ui')">
+                            <div id="beat-ui" class="text-center pointer-events-none">
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl mb-2 text-gray-400 group-hover:text-[#bc13fe] transition-colors"></i>
+                                <p class="text-sm font-bold text-gray-300 filename group-hover:text-white transition-colors">TAP TO UPLOAD</p>
+                                <p class="text-xs text-gray-500 mt-1">MP3, WAV</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MIX BALANCE SLIDER -->
+                    <div class="md:col-span-2 space-y-4 border-t border-white/5 pt-4">
+                        <div class="flex justify-between items-center">
+                            <label class="font-['Orbitron'] text-sm text-gray-300 flex items-center gap-2"><i class="fa-solid fa-sliders text-[#00f3ff]"></i> MIX INTENSITY</label>
+                            <span id="volValue" class="text-xs font-bold font-mono text-[#00f3ff]">STANDARD (BALANCED)</span>
+                        </div>
+                        <div class="relative w-full h-8 flex items-center">
+                            <div class="absolute w-full h-2 bg-gray-800 rounded-full overflow-hidden border border-white/10">
+                                <div class="h-full bg-gradient-to-r from-[#00f3ff] to-[#bc13fe] opacity-50"></div>
+                            </div>
+                            <input type="range" id="mixBalance" name="mixBalance" min="0" max="2" step="1" value="1" 
+                                   class="relative w-full h-full opacity-0 cursor-pointer z-20"
+                                   oninput="updateSliderUI(this.value)">
+                            <div id="thumb" class="absolute h-5 w-5 bg-white rounded-full shadow-[0_0_10px_white] pointer-events-none transition-all duration-200" style="left: 50%; transform: translateX(-50%);"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-gray-500 font-mono uppercase tracking-widest">
+                            <span>Subtle</span><span>Standard</span><span>High Energy</span>
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <div class="md:col-span-2">
+                        <button type="submit" id="submitBtn" class="w-full py-4 rounded-lg bg-gradient-to-r from-[#00f3ff] to-[#bc13fe] text-black font-black font-['Orbitron'] text-xl hover:scale-[1.02] transition-transform shadow-[0_0_20px_rgba(0,243,255,0.4)]">INITIALIZE SYNC_</button>
+                    </div>
+                </form>
+
+                <!-- STATES -->
+                <div id="processingState" class="hidden text-center py-10">
+                    <div class="flex justify-center mb-6"><div class="w-16 h-16 border-4 border-[#bc13fe] border-t-transparent rounded-full animate-spin"></div></div>
+                    <h3 class="text-2xl font-['Orbitron'] text-white animate-pulse" id="statusText">ANALYZING WAVEFORMS...</h3>
+                </div>
+
+                <div id="successState" class="hidden py-6 animate-fade-in space-y-6">
+                    <div class="text-center mb-6">
+                        <i class="fa-regular fa-circle-check text-5xl text-[#00f3ff] mb-4"></i>
+                        <h3 class="text-3xl font-['Orbitron'] text-white">SYNC COMPLETE</h3>
+                    </div>
+
+                    <div class="cyber-player-container">
+                        <div class="player-tabs">
+                            <div class="player-tab active" id="tabMix" onclick="switchSource('mix')"><i class="fa-solid fa-bolt mr-1"></i> FINAL MIX</div>
+                            <div class="player-tab" id="tabBacking" onclick="switchSource('backing')"><i class="fa-solid fa-music mr-1"></i> BACKING ONLY</div>
+                        </div>
+                        <div class="player-controls">
+                            <button class="play-btn" id="playBtn" onclick="togglePlay()"><i class="fa-solid fa-play"></i></button>
+                            <div class="flex-1"><input type="range" id="progressBar" value="0" step="0.1" class="w-full"></div>
+                            <div class="text-sm font-mono text-[#00f3ff] min-w-[40px]" id="timeDisplay">0:00</div>
+                        </div>
+                        <audio id="mainAudio" ontimeupdate="updateProgress()" onended="resetPlayer()"></audio>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                        <a id="dlBacking" href="#" class="p-4 border border-white/10 rounded-lg hover:bg-white/5 flex items-center justify-between group">
+                            <span class="font-bold text-gray-300 text-sm">DOWNLOAD BACKING</span><i class="fa-solid fa-download text-[#00f3ff]"></i>
+                        </a>
+                        <a id="dlMix" href="#" class="p-4 border border-[#bc13fe] bg-[#bc13fe]/10 rounded-lg hover:bg-[#bc13fe]/20 flex items-center justify-between group">
+                            <span class="font-bold text-white text-sm">DOWNLOAD MIX</span><i class="fa-solid fa-download text-white"></i>
+                        </a>
+                    </div>
+                    <button onclick="location.reload()" class="block w-full text-center text-xs text-gray-500 hover:text-white uppercase tracking-widest mt-6">Process New File</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <section class="py-20 max-w-4xl mx-auto px-6 w-full">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-['Orbitron'] font-bold text-white mb-4">FREQUENTLY ASKED QUESTIONS</h2>
+                <p class="text-gray-400">Common questions about our AI Audio Mixer.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="glass-panel p-6 rounded-xl">
+                    <h3 class="text-[#00f3ff] font-bold font-['Orbitron'] mb-2">What is Auto Ducking?</h3>
+                    <p class="text-gray-400 text-sm">Auto ducking is a technique where the volume of background music is automatically lowered when a voice is detected. SonicSync AI does this automatically in milliseconds.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl">
+                    <h3 class="text-[#00f3ff] font-bold font-['Orbitron'] mb-2">How do I mix voice over music for free?</h3>
+                    <p class="text-gray-400 text-sm">Simply upload your voice recording and your music track to SonicSync. Our AI analyzes the waveforms and merges them into a professional mix instantly.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl">
+                    <h3 class="text-[#00f3ff] font-bold font-['Orbitron'] mb-2">Does it support WAV and MP3?</h3>
+                    <p class="text-gray-400 text-sm">Yes, we support all major audio formats including MP3, WAV, M4A, and AAC for both input and output.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 bg-black py-16 w-full relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+            <div class="col-span-1 md:col-span-2 flex flex-col items-center md:items-start">
+                <a href="/" class="flex items-center gap-2 group mb-4">
+                    <i class="fa-solid fa-bolt text-[#00f3ff]"></i><span class="font-['Orbitron'] font-bold text-2xl tracking-wider text-white">Sonic<span class="text-[#bc13fe]">Sync</span></span>
+                </a>
+                <p class="text-gray-500 text-sm max-w-sm font-['Plus_Jakarta_Sans'] leading-relaxed">Automated audio post-production. Zero latency neural processing for content creators.</p>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="font-['Orbitron'] text-white font-bold mb-6 tracking-widest text-sm border-b border-[#00f3ff] inline-block pb-2">MODULES</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-['Plus_Jakarta_Sans']">
+                    <li><a href="/features" class="hover:text-[#00f3ff] transition-colors">Features</a></li>
+                    <li><a href="/pricing" class="hover:text-[#00f3ff] transition-colors">Pricing</a></li>
+                    <li><a href="/how-it-works" class="hover:text-[#00f3ff] transition-colors">Workflow</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="font-['Orbitron'] text-white font-bold mb-6 tracking-widest text-sm border-b border-[#bc13fe] inline-block pb-2">LEGAL</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-['Plus_Jakarta_Sans']">
+                    <li><a href="/privacy" class="hover:text-[#bc13fe] transition-colors">Privacy Protocol</a></li>
+                    <li><a href="/terms" class="hover:text-[#bc13fe] transition-colors">Terms of Use</a></li>
+                    <li><a href="/contact" class="hover:text-[#bc13fe] transition-colors">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/10 text-center text-xs text-gray-600 font-mono tracking-widest">SYSTEM STATUS: OPERATIONAL // © 2025 SONICSYNC AI</div>
+    </footer>
+
+    <script>
+        // MENU
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const nav = document.getElementById('mainNav');
+            const icon = document.getElementById('menuIcon');
+            menu.classList.toggle('hidden');
+            if (!menu.classList.contains('hidden')) {
+                nav.classList.remove('nav-glass'); nav.classList.add('bg-[#030014]');
+                icon.classList.remove('fa-bars'); icon.classList.add('fa-xmark');
+            } else {
+                nav.classList.add('nav-glass'); nav.classList.remove('bg-[#030014]');
+                icon.classList.add('fa-bars'); icon.classList.remove('fa-xmark');
+            }
+        }
+
+        // SLIDER
+       // SLIDER LOGIC (FIXED CENTERING)
+function updateSliderUI(val) {
+    const thumb = document.getElementById('thumb');
+    const label = document.getElementById('volValue');
+    
+    // Calculate position: 
+    // 0 = 0%, 1 = 50%, 2 = 100%
+    // We subtract 10px (half width of 20px thumb) to center it perfectly
+    let position = '0%';
+    if(val == 0) position = '0%';
+    if(val == 1) position = '50%';
+    if(val == 2) position = '100%';
+    
+    thumb.style.left = `calc(${position} - 10px)`; // The Magic Fix
+    
+    // Fix alignment for edge cases
+    if(val == 0) thumb.style.left = '0px';
+    if(val == 2) thumb.style.left = 'calc(100% - 20px)';
+
+    if(val == 0) { 
+        label.innerText = "SUBTLE (BACKGROUND)"; 
+        label.className="text-xs font-bold font-mono text-gray-400"; 
+    }
+    if(val == 1) { 
+        label.innerText = "STANDARD (ADAPTIVE AI)"; // Changed Text
+        label.className="text-xs font-bold font-mono text-[#00f3ff]"; 
+    }
+    if(val == 2) { 
+        label.innerText = "HIGH ENERGY (LOUD)"; 
+        label.className="text-xs font-bold font-mono text-[#bc13fe]"; 
+    }
+}
+
+// Run once on load to center the ball immediately
+document.addEventListener('DOMContentLoaded', () => {
+    updateSliderUI(1);
+});
+
+        // PLAYER
+        let mixUrl = "", backingUrl = "";
+        const audio = document.getElementById('mainAudio');
+        const playBtn = document.getElementById('playBtn');
+        const progress = document.getElementById('progressBar');
+        const timeDisplay = document.getElementById('timeDisplay');
+        function togglePlay() {
+            if (audio.paused) { audio.play(); playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>'; }
+            else { audio.pause(); playBtn.innerHTML = '<i class="fa-solid fa-play"></i>'; }
+        }
+        function resetPlayer() { playBtn.innerHTML = '<i class="fa-solid fa-play"></i>'; progress.value = 0; }
+        function updateProgress() {
+            if(audio.duration) {
+                progress.value = (audio.currentTime / audio.duration) * 100;
+                let mins = Math.floor(audio.currentTime / 60);
+                let secs = Math.floor(audio.currentTime % 60);
+                if (secs < 10) secs = '0' + secs;
+                timeDisplay.innerText = mins + ":" + secs;
+            }
+        }
+        progress.addEventListener('input', () => { audio.currentTime = (progress.value / 100) * audio.duration; });
+        function switchSource(type) {
+            const wasPlaying = !audio.paused; const curTime = audio.currentTime;
+            document.querySelectorAll('.player-tab').forEach(t => t.classList.remove('active'));
+            if (type === 'mix') { document.getElementById('tabMix').classList.add('active'); audio.src = mixUrl; }
+            else { document.getElementById('tabBacking').classList.add('active'); audio.src = backingUrl; }
+            audio.onloadedmetadata = () => { audio.currentTime = curTime; if(wasPlaying) audio.play(); };
+        }
+
+        // FILE UI
+        function updateFileUI(input, uiId) {
+            const ui = document.getElementById(uiId);
+            const text = ui.querySelector('.filename');
+            const icon = ui.querySelector('i');
+            if (input.files && input.files[0]) {
+                let name = input.files[0].name;
+                if(name.length > 20) name = name.substring(0, 18) + "...";
+                text.innerText = name;
+                text.classList.remove('text-gray-300'); text.classList.add('text-[#00f3ff]');
+                ui.parentElement.classList.add('border-[#00f3ff]', 'bg-[#00f3ff]/5');
+                icon.className = "fa-solid fa-check text-3xl mb-2 text-[#00f3ff]";
+            }
+        }
+
+        // FORM SUBMIT
+        document.getElementById('mixForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const voice = document.getElementById('voiceFile').files[0];
+            const beat = document.getElementById('beatFile').files[0];
+            const balance = document.getElementById('mixBalance').value;
+            if (!voice || !beat) { alert("ERROR: INPUT FILES MISSING"); return; }
+
+            document.getElementById('mixForm').classList.add('hidden');
+            document.getElementById('processingState').classList.remove('hidden');
+
+            const steps = ["DETECTING BPM...", "CALCULATING GAIN...", "APPLYING DUCKING...", "RENDERING MP3..."];
+            let i = 0;
+            const interval = setInterval(() => { if (i < steps.length) document.getElementById('statusText').innerText = steps[i++]; }, 1200);
+
+            const formData = new FormData();
+            formData.append('voice', voice);
+            formData.append('beat', beat);
+            formData.append('balance', balance);
+
+            try {
+                const res = await fetch('/mix', { method: 'POST', body: formData });
+                const data = await res.json();
+                clearInterval(interval);
+                if (data.status === 'success') {
+                    document.getElementById('processingState').classList.add('hidden');
+                    document.getElementById('successState').classList.remove('hidden');
+                    mixUrl = data.mix_url; backingUrl = data.backing_url;
+                    document.getElementById('dlBacking').href = backingUrl; document.getElementById('dlMix').href = mixUrl;
+                    audio.src = mixUrl;
+                } else { alert("SERVER ERROR: " + data.error); location.reload(); }
+            } catch (err) { alert("CRITICAL FAILURE"); location.reload(); }
+        });
+    </script>
+</body>
+</html>

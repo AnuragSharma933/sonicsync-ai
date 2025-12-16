@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Protocol - SonicSync AI</title>
+    <!-- ADDED FONTS CORRECTLY -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="min-h-screen flex flex-col text-gray-300 bg-[#030014] font-['Plus_Jakarta_Sans']">
+    <div class="scanlines"></div>
+    
+    <!-- Nav -->
+    <nav class="p-6 w-full nav-glass z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center gap-2 group">
+                <i class="fa-solid fa-bolt text-[#00f3ff] group-hover:animate-pulse"></i>
+                <span class="font-['Orbitron'] font-bold text-xl tracking-wider text-white">Sonic<span class="text-[#bc13fe]">Sync</span></span>
+            </a>
+            <a href="/" class="text-xs font-['Orbitron'] text-gray-400 hover:text-[#00f3ff] uppercase tracking-[0.2em] transition-colors">Return Home</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl mx-auto w-full p-8 pt-20">
+        <div class="mb-12">
+            <h1 class="text-4xl md:text-5xl text-white font-black font-['Orbitron'] mb-4 glitch" data-text="PRIVACY PROTOCOL">PRIVACY PROTOCOL</h1>
+            <p class="text-[#00f3ff] font-mono text-sm">LAST UPDATED: 2025-01-01</p>
+        </div>
+        
+        <div class="glass-panel p-8 md:p-12 rounded-xl space-y-8 relative overflow-hidden">
+            <!-- Deco Line -->
+            <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#00f3ff] to-[#bc13fe]"></div>
+
+            <section>
+                <h2 class="text-xl text-white font-bold font-['Orbitron'] mb-4 flex items-center gap-3">
+                    <span class="text-[#00f3ff]">01.</span> DATA RETENTION
+                </h2>
+                <p class="leading-relaxed text-gray-400">
+                    Files uploaded to SonicSync AI are stored temporarily for processing in a secure, ephemeral environment. Our automated system executes a hard-delete on all input and output files every 10 minutes. We do not permanently store, train on, or listen to your audio.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-xl text-white font-bold font-['Orbitron'] mb-4 flex items-center gap-3">
+                    <span class="text-[#00f3ff]">02.</span> INTELLECTUAL PROPERTY
+                </h2>
+                <p class="leading-relaxed text-gray-400">
+                    By using this tool, you agree that you own the rights to the audio you upload. SonicSync AI claims <strong>no ownership</strong> over your generated mixes. The output is 100% yours to monetize and distribute.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-xl text-white font-bold font-['Orbitron'] mb-4 flex items-center gap-3">
+                    <span class="text-[#00f3ff]">03.</span> COOKIES & TRACKING
+                </h2>
+                <p class="leading-relaxed text-gray-400">
+                    We use minimal local storage to remember your UI preferences (e.g., volume settings). No invasive tracking pixels or third-party advertising cookies are currently installed.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer (Full Width) -->
+    <footer class="border-t border-white/5 bg-black py-16 w-full relative z-20 mt-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+            <div class="col-span-1 md:col-span-2 flex flex-col items-center md:items-start">
+                <a href="/" class="flex items-center gap-2 group mb-4">
+                    <i class="fa-solid fa-bolt text-[#00f3ff]"></i><span class="font-['Orbitron'] font-bold text-2xl tracking-wider text-white">Sonic<span class="text-[#bc13fe]">Sync</span></span>
+                </a>
+                <p class="text-gray-500 text-sm max-w-sm font-['Plus_Jakarta_Sans'] leading-relaxed">Automated audio post-production. Zero latency neural processing for content creators.</p>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="font-['Orbitron'] text-white font-bold mb-6 tracking-widest text-sm border-b border-[#00f3ff] inline-block pb-2">MODULES</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-['Plus_Jakarta_Sans']">
+                    <li><a href="/features" class="hover:text-[#00f3ff] transition-colors">Features</a></li>
+                    <li><a href="/pricing" class="hover:text-[#00f3ff] transition-colors">Pricing</a></li>
+                    <li><a href="/how-it-works" class="hover:text-[#00f3ff] transition-colors">Workflow</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="font-['Orbitron'] text-white font-bold mb-6 tracking-widest text-sm border-b border-[#bc13fe] inline-block pb-2">LEGAL</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-['Plus_Jakarta_Sans']">
+                    <li><a href="/privacy" class="hover:text-[#bc13fe] transition-colors">Privacy Protocol</a></li>
+                    <li><a href="/terms" class="hover:text-[#bc13fe] transition-colors">Terms of Use</a></li>
+                    <li><a href="/contact" class="hover:text-[#bc13fe] transition-colors">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/10 text-center text-xs text-gray-600 font-mono tracking-widest">SYSTEM STATUS: OPERATIONAL // © 2025 SONICSYNC AI</div>
+    </footer>
+</body>
+</html>

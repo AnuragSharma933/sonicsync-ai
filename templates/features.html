@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - SonicSync AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="min-h-screen text-white bg-[#030014]">
+    <div class="scanlines"></div>
+    <div class="fixed inset-0 z-[-1] bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-fuchsia-900 via-[#030014] to-[#030014]"></div>
+
+    <!-- Nav (Glass) -->
+    <nav class="p-6 fixed w-full z-50 nav-glass">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="/" class="font-['Orbitron'] font-bold text-xl">Sonic<span class="text-[#00f3ff]">Sync</span></a>
+            <a href="/" class="text-sm text-gray-400 hover:text-white uppercase tracking-widest">Return Home</a>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-black font-['Orbitron'] mb-6 glitch" data-text="SYSTEM MODULES">SYSTEM MODULES</h1>
+            <p class="text-gray-400 text-xl font-['Plus_Jakarta_Sans']">Neural Audio Processing Engine V2</p>
+        </div>
+
+        <!-- 2x2 GRID LAYOUT -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Feature 1: Ducking -->
+            <div class="glass-panel p-8 rounded-xl border-t-2 border-[#bc13fe] hover:bg-white/5 transition group">
+                <div class="w-14 h-14 bg-[#bc13fe]/10 rounded-lg flex items-center justify-center text-[#bc13fe] text-2xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-compress-arrows-alt"></i>
+                </div>
+                <h2 class="text-2xl font-bold font-['Orbitron'] mb-4">SMART DUCKING</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    RMS-based detection creates a dynamic volume curve. The music breathes around your voice, dropping only when necessary (-15dB) with an 800ms release curve for natural sound.
+                </p>
+            </div>
+
+            <!-- Feature 2: Gating -->
+            <div class="glass-panel p-8 rounded-xl border-t-2 border-[#00f3ff] hover:bg-white/5 transition group">
+                <div class="w-14 h-14 bg-[#00f3ff]/10 rounded-lg flex items-center justify-center text-[#00f3ff] text-2xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-wave-square"></i>
+                </div>
+                <h2 class="text-2xl font-bold font-['Orbitron'] mb-4">SPECTRAL GATING</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    Filters out frequencies below -35dB during silence. Removes room tone, AC hum, and distant traffic noise automatically before mixing begins.
+                </p>
+            </div>
+
+            <!-- Feature 3: Normalization (NEW) -->
+            <div class="glass-panel p-8 rounded-xl border-t-2 border-green-400 hover:bg-white/5 transition group">
+                <div class="w-14 h-14 bg-green-400/10 rounded-lg flex items-center justify-center text-green-400 text-2xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <h2 class="text-2xl font-bold font-['Orbitron'] mb-4">LOUDNESS MATCH</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    Auto-normalizes final output to -14 LUFS (Industry Standard). Your audio will be perfectly balanced for YouTube, Spotify, and TikTok without clipping.
+                </p>
+            </div>
+
+            <!-- Feature 4: Looping (NEW) -->
+            <div class="glass-panel p-8 rounded-xl border-t-2 border-orange-400 hover:bg-white/5 transition group">
+                <div class="w-14 h-14 bg-orange-400/10 rounded-lg flex items-center justify-center text-orange-400 text-2xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-infinity"></i>
+                </div>
+                <h2 class="text-2xl font-bold font-['Orbitron'] mb-4">INFINITE LOOP</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    Short beat? No problem. The engine detects the music tempo and crossfade-loops it to perfectly match the length of your voiceover automatically.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER PLACEHOLDER (Copy the footer from index.html here) -->
+    <footer class="border-t border-white/5 bg-black py-16 w-full relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+            <div class="col-span-1 md:col-span-2 flex flex-col items-center md:items-start">
+                <a href="/" class="flex items-center gap-2 group mb-4">
+                    <i class="fa-solid fa-bolt text-[#00f3ff]"></i><span class="font-['Orbitron'] font-bold text-2xl tracking-wider text-white">Sonic<span class="text-[#bc13fe]">Sync</span></span>
+                </a>
+                <p class="text-gray-500 text-sm max-w-sm font-['Plus_Jakarta_Sans'] leading-relaxed">Automated audio post-production. Zero latency neural processing for content creators.</p>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="font-['Orbitron'] text-white font-bold mb-6 tracking-widest text-sm border-b border-[#00f3ff] inline-block pb-2">MODULES</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-['Plus_Jakarta_Sans']">
+                    <li><a href="/features" class="hover:text-[#00f3ff] transition-colors">Features</a></li>
+                    <li><a href="/pricing" class="hover:text-[#00f3ff] transition-colors">Pricing</a></li>
+                    <li><a href="/how-it-works" class="hover:text-[#00f3ff] transition-colors">Workflow</a></li>
+                </ul>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="font-['Orbitron'] text-white font-bold mb-6 tracking-widest text-sm border-b border-[#bc13fe] inline-block pb-2">LEGAL</h4>
+                <ul class="space-y-4 text-sm text-gray-400 font-['Plus_Jakarta_Sans']">
+                    <li><a href="/privacy" class="hover:text-[#bc13fe] transition-colors">Privacy Protocol</a></li>
+                    <li><a href="/terms" class="hover:text-[#bc13fe] transition-colors">Terms of Use</a></li>
+                    <li><a href="/contact" class="hover:text-[#bc13fe] transition-colors">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/10 text-center text-xs text-gray-600 font-mono tracking-widest">SYSTEM STATUS: OPERATIONAL // © 2025 SONICSYNC AI</div>
+    </footer>
+</body>
+</html>
